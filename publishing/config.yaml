@@ -1,0 +1,34 @@
+# Solana Mobile dApp Store Publishing Configuration (`@solana-mobile/dapp-store-cli`)
+publisher:
+  name: Homo Universalis Labs (David Porto Baraldes)
+  website: https://seeker-lens-proxy-952479300704.europe-west1.run.app
+  email: david@homouniversalis.ai
+
+app:
+  name: Seeker Lens
+  android_package: com.seeker_lens_mobile
+  urls:
+    license_url: https://github.com/David-Porto-Baraldes/seeker-lens-mobile/blob/main/LICENSE
+    copyright_url: https://github.com/David-Porto-Baraldes/seeker-lens-mobile
+    privacy_policy_url: https://github.com/David-Porto-Baraldes/seeker-lens-mobile#privacy--security
+    website: https://seeker-lens-proxy-952479300704.europe-west1.run.app
+
+release:
+  address: ""
+  media:
+    - purpose: icon
+      uri: ./og-image.png
+  files:
+    - purpose: install
+      uri: ./app/build/outputs/apk/release/app-release.apk
+  catalog:
+    en-US:
+      name: Seeker Lens — Pocket QR Token Safety & Alerts
+      short_description: Scan-Before-You-Buy QR/NFC token safety, exact DEX slippage & push alerts powered by CoinGecko API.
+      long_description: |
+        Seeker Lens turns your Solana Seeker camera, NFC reader, and push notification engine into a pocket-native
+        "Scan Before You Buy" guardian for Solana's long tail. Point your camera at any Solana Pay QR or token mint
+        to inspect live CoinGecko Onchain DEX pool reserves, exact-rational Constant-Product slippage, and 82-byte
+        binary SPL Mint freeze/mint authorities before signing receipts or SPL Memo stamps via Seeker Connect & MWA.
+      new_in_version: Initial v1.0.0 release with CameraX QR, NFC NDEF, WorkManager push alerts, SGT/$SKR perks & MWA signing.
+      saga_features: Native Seeker Connect + Mobile Wallet Adapter, Seeker Genesis Token (SGT) & $SKR detection, Camera QR & NFC.

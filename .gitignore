@@ -1,6 +1,8 @@
 *.iml
 *.jks
 *.keystore
+*.p12
+.env
 .gradle
 /local.properties
 /.idea/caches
@@ -15,3 +17,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+__pycache__/
+.pytest_cache/
+.venv/
+emulator_captures/
+apks/
