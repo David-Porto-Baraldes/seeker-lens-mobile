@@ -39,15 +39,20 @@ def dump_ui_nodes() -> list[dict[str, str]]:
     return nodes
 
 
-def find_and_tap(substrings: list[str], timeout_sec: float = 12.0) -> bool:
+def find_and_tap(substrings: list[str], timeout_sec: float = 12.0, exact: bool = False) -> bool:
     deadline = time.time() + timeout_sec
     lowered = [s.lower() for s in substrings]
     while time.time() < deadline:
         nodes = dump_ui_nodes()
         for node in nodes:
-            txt = (node.get("text") or "").lower()
-            desc = (node.get("content-desc") or "").lower()
-            if any(sub in txt or sub in desc for sub in lowered):
+            txt = (node.get("text") or "").strip().lower()
+            desc = (node.get("content-desc") or "").strip().lower()
+            matched = (
+                any(txt == sub or desc == sub for sub in lowered)
+                if exact
+                else any(sub in txt or sub in desc for sub in lowered)
+            )
+            if matched:
                 m = BOUNDS_RE.search(node.get("bounds") or "")
                 if m:
                     x1, y1, x2, y2 = map(int, m.groups())
@@ -56,7 +61,7 @@ def find_and_tap(substrings: list[str], timeout_sec: float = 12.0) -> bool:
                     sh(["adb", "shell", "input", "tap", str(cx), str(cy)])
                     return True
         time.sleep(1.0)
-    print(f"[WARN] Could not find UI element matching {substrings}")
+    print(f"[WARN] Could not find UI element matching {substrings} (exact={exact})")
     return False
 
 
@@ -84,9 +89,9 @@ def main() -> None:
     sh(["adb", "shell", "monkey", "-p", "com.solana.mobilewalletadapter.fakewallet", "-c", "android.intent.category.LAUNCHER", "1"], check=False)
     time.sleep(3.0)
 
-    # Launch Seeker Lens MainActivity
+    # Launch Seeker Lens MainActivity & let initial WorkManager heads-up alert finish sliding away
     sh(["adb", "shell", "am", "start", "-n", "com.seeker_lens_mobile/.MainActivity"])
-    time.sleep(5.0)
+    time.sleep(8.0)
 
     # Start continuous 1080p MP4 screen recording on Android device
     rec_proc = subprocess.Popen(
@@ -114,20 +119,22 @@ def main() -> None:
     screencap("03-push-alert-notification.png")
 
     # Scene 4: Seeker Connect & Mobile Wallet Adapter (FakeWallet Authorize + Sign Safety Receipt + Sign SPL Memo Tx)
-    find_and_tap(["seeker"], timeout_sec=8.0)
-    time.sleep(2.0)
+    # Wait 5s for the heads-up push banner to retract, then tap exact bottom tab 'Seeker'
+    time.sleep(4.5)
+    if not find_and_tap(["seeker"], timeout_sec=8.0, exact=True):
+        sh(["adb", "shell", "input", "tap", "945", "2211"])
+    time.sleep(2.5)
     if find_and_tap(["connect with seeker"], timeout_sec=8.0):
-        time.sleep(3.0)
-        # If Android Chooser appears ("Just once" / "Fake Wallet"), select it
+        time.sleep(3.5)
         nodes_text = " ".join((n.get("text") or "").lower() for n in dump_ui_nodes())
         if "fake wallet" in nodes_text and "authorize" not in nodes_text:
             find_and_tap(["fake wallet"], timeout_sec=4.0)
             time.sleep(1.0)
             find_and_tap(["just once", "always"], timeout_sec=3.0)
-            time.sleep(2.0)
+            time.sleep(2.5)
         screencap("04-mwa-fakewallet-authorize.png")
         find_and_tap(["authorize"], timeout_sec=10.0)
-        time.sleep(3.5)
+        time.sleep(4.0)
 
     # Sign RFC 6962 CoinGecko Safety Receipt via MWA signMessages
     if find_and_tap(["sign safety receipt"], timeout_sec=10.0):
