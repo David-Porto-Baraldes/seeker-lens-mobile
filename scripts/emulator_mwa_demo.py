@@ -93,6 +93,10 @@ def main() -> None:
     sh(["adb", "shell", "am", "start", "-n", "com.seeker_lens_mobile/.MainActivity"])
     time.sleep(8.0)
 
+    # Dismiss any initial heads-up notification banner so Scene 1 top header is 100% visible
+    sh(["adb", "shell", "input", "swipe", "540", "240", "540", "30", "150"], check=False)
+    time.sleep(1.2)
+
     # Start continuous 1080p MP4 screen recording on Android device
     rec_proc = subprocess.Popen(
         ["adb", "shell", "screenrecord", "--bit-rate", "6000000", "--time-limit", "80", "/sdcard/seeker_demo.mp4"]
@@ -133,19 +137,19 @@ def main() -> None:
             find_and_tap(["just once", "always"], timeout_sec=3.0)
             time.sleep(2.5)
         screencap("04-mwa-fakewallet-authorize.png")
-        find_and_tap(["authorize"], timeout_sec=10.0)
+        find_and_tap(["authorize"], timeout_sec=10.0, exact=True)
         time.sleep(4.0)
 
     # Sign RFC 6962 CoinGecko Safety Receipt via MWA signMessages
     if find_and_tap(["sign safety receipt"], timeout_sec=10.0):
-        time.sleep(2.5)
-        find_and_tap(["authorize", "sign"], timeout_sec=10.0)
+        time.sleep(3.0)
+        find_and_tap(["authorize"], timeout_sec=10.0, exact=True)
         time.sleep(3.5)
 
     # Sign wire-format SPL Memo v2 Transaction via MWA signTransactions
     if find_and_tap(["sign spl memo v2 tx"], timeout_sec=10.0):
-        time.sleep(3.0)
-        find_and_tap(["authorize", "sign"], timeout_sec=10.0)
+        time.sleep(3.5)
+        find_and_tap(["authorize"], timeout_sec=10.0, exact=True)
         time.sleep(4.0)
 
     screencap("05-mwa-signed-receipt-and-memo.png")
