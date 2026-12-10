@@ -10,6 +10,7 @@
 > **Superteam Earn × CoinGecko `Long Tail` Hackathon (`Seeker Mobile Apps with CoinGecko Data` Track):**
 > Scaffolded from Solana Mobile's official **`npx solana-mobile@latest create --template gh:solana-mobile/templates/mobile/kotlin-compose-minimal`** (`Commit #1`: `2bad30a`) and built **100% during the Dec 1 – Dec 15, 2026 hackathon window** under **Apache-2.0**. All market, DEX pool, and OHLCV data are **[Powered by CoinGecko API](https://www.coingecko.com/en/api)** via our zero-key Cloud Run proxy (**`0` API keys shipped in the APK**, verified automatically in CI).
 >
+> - **🎬 HD 1080p Demo Video (`Android 14 + Official MWA Fake Wallet + Live CoinGecko Pro`):** https://youtu.be/MziHDvlLt6w
 > - **📦 Direct Installable Android APK (`v1.0.0`):** https://github.com/David-Porto-Baraldes/seeker-lens-mobile/releases/download/v1.0.0/seeker-lens-v1.0.0.apk
 > - **🔐 Live Zero-Key CoinGecko Proxy & Digital Asset Links:** https://seeker-lens-proxy-952479300704.europe-west1.run.app/health
 > - **🪪 Verified Android Digital Asset Links (`MWA DappIdentity`):** https://seeker-lens-proxy-952479300704.europe-west1.run.app/.well-known/assetlinks.json
