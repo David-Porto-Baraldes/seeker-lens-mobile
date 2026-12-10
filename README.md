@@ -42,9 +42,13 @@ Desktop terminals don't sit in your pocket at a Solana conference, merchant coun
 | :---: | :---: |
 | ![Scan Before You Buy](./docs/01-scan-before-you-buy.png) | ![Trending DEX Radar](./docs/02-trending-dex-radar.png) |
 
-| 3. Background WorkManager & Live Push Alerts | 4. Official MWA Fake Wallet & Signed SPL Memo Proof |
+| 3. Background WorkManager & Live Push Alerts | 4. Official MWA Fake Wallet (`Verification successful`) |
 | :---: | :---: |
-| ![Push Alerts](./docs/03-push-alert-notification.png) | ![MWA Signed Proof](./docs/05-mwa-signed-receipt-and-memo.png) |
+| ![Push Alerts](./docs/03-push-alert-notification.png) | ![MWA Authorize](./docs/04-mwa-fakewallet-authorize.png) |
+
+| 5. Signed Wire-Format `SPL Memo v2` Transaction & RFC 6962 Leaf Proof |
+| :---: |
+| ![MWA Signed Proof](./docs/05-mwa-signed-receipt-and-memo.png) |
 
 ---
 

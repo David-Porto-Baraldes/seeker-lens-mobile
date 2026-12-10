@@ -3,6 +3,9 @@ name: Build Signed Seeker APK & Run MWA Emulator Verification
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:
